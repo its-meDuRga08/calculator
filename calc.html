@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Calculator</title>
+    <!-- Google Fonts se ek cute font laye hain -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Poora page ka background */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9ff3 0%, #feca57 100%);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Calculator ki body */
+        .calculator {
+            background-color: #ffffff;
+            width: 320px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Display screen jahan number dikhte hain */
+        .display {
+            width: 100%;
+            height: 80px;
+            background-color: #f7f7f7;
+            border-radius: 20px;
+            border: none;
+            text-align: right;
+            padding: 10px 20px;
+            font-size: 2.5rem;
+            color: #555;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+            outline: none;
+        }
+
+        /* Buttons ka grid */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* Sabhi buttons ki styling */
+        button {
+            height: 60px;
+            width: 60px;
+            border-radius: 20px;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #444;
+            background-color: #f0f0f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Button dabane par effect */
+        button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Specific colors alag alag buttons ke liye */
+        .operator {
+            background-color: #ffebee; /* Light Pink */
+            color: #ff4081;
+        }
+
+        .number {
+            background-color: #e3f2fd; /* Light Blue */
+            color: #2196f3;
+        }
+
+        .equals {
+            background-color: #f8bbd0; /* Darker Pink */
+            color: #fff;
+            grid-column: span 2;
+            width: 100%; /* Do column cover karega */
+            background: linear-gradient(to right, #ff80ab, #ea80fc);
+        }
+
+        .clear, .delete {
+            background-color: #fff3e0; /* Light Orange */
+            color: #ff9800;
+        }
+
+        /* Hover effects */
+        .operator:hover { background-color: #ffcdd2; }
+        .number:hover { background-color: #bbdefb; }
+        .equals:hover { opacity: 0.9; }
+        .clear:hover, .delete:hover { background-color: #ffe0b2; }
+
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <!-- Display Area -->
+        <input type="text" class="display" id="display" readonly>
+        
+        <!-- Buttons Area -->
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="delete" onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendToDisplay('%')">%</button>
+            <button class="operator" onclick="appendToDisplay('/')">÷</button>
+
+            <button class="number" onclick="appendToDisplay('7')">7</button>
+            <button class="number" onclick="appendToDisplay('8')">8</button>
+            <button class="number" onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="appendToDisplay('*')">×</button>
+
+            <button class="number" onclick="appendToDisplay('4')">4</button>
+            <button class="number" onclick="appendToDisplay('5')">5</button>
+            <button class="number" onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="appendToDisplay('-')">-</button>
+
+            <button class="number" onclick="appendToDisplay('1')">1</button>
+            <button class="number" onclick="appendToDisplay('2')">2</button>
+            <button class="number" onclick="appendToDisplay('3')">3</button>
+            <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+            <button class="number" onclick="appendToDisplay('.')">.</button>
+            <button class="number" onclick="appendToDisplay('0')">0</button>
+            <!-- Equals button 2 jagah cover karegi -->
+            <button class="equals" onclick="calculateResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        // Function to add numbers/operators to screen
+        function appendToDisplay(input) {
+            display.value += input;
+        }
+
+        // Function to clear the whole screen
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        // Function to delete last character
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        // Function to calculate the result
+        function calculateResult() {
+            try {
+                // eval() JavaScript ka built-in function hai calculation ke liye
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = "Error";
+                // 1.5 seconds baad error hata dega
+                setTimeout(() => display.value = "", 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>
